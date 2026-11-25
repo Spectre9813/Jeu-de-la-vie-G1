@@ -1,0 +1,47 @@
+#include "Grid.h"
+#include "Cell.h"
+#include "AliveState.h"
+#include "DeadState.h"
+#include "LockedState.h"
+
+Grid::Grid(){}
+
+void Grid::copyToBuffer(){
+    buffer.resize(row);
+    for (int i = 0; i < row; i++) {
+        buffer[i].resize(column);
+        for (int j = 0; j < column; j++) {
+            buffer[i][j].setState(matrix[i][j]->getState());
+        }
+    }
+}
+
+void Grid::nextGeneration(/*Mettre les règles ici*/){
+    copyToBuffer();
+    for (int i = 0; i < row; i++) {
+        for (int j = 0; j < column; j++) {
+            if (matrix[i][j]->isLocked()) continue;
+
+            int nb = 0;
+            for (int k = -1; k <= 1; k++)
+                for (int m = -1; m <= 1; m++) {
+                    if (k == 0 && m == 0) continue;
+                    int r = (i + k + row)    % row;
+                    int c = (j + m + column) % column;
+                    if (matrix[r][c]->isAlive()) nb++;
+                }
+            // Appliquer les règles du jeu de la vie
+            int newState = 0; // A remplacer par la logique de transition d'état appropriée
+            if (newState == 1) {
+                buffer[i][j]->setState(AliveState::instance());
+            } else {
+                buffer[i][j]->setState(DeadState::instance());
+            }
+        }
+    }
+    matrix.swap(buffer);
+}
+
+int Grid::getRow() const { return row; }
+int Grid::getColumn() const { return column; }
+

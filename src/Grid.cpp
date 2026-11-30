@@ -3,6 +3,7 @@
 #include "AliveState.h"
 #include "DeadState.h"
 #include "LockedState.h"
+#include "ConwayRules.h"
 
 Grid::Grid(){}
 
@@ -31,8 +32,8 @@ void Grid::nextGeneration(/*Mettre les règles ici*/){
                     if (matrix[r][c]->isAlive()) nb++;
                 }
             // Appliquer les règles du jeu de la vie
-            int newState = 0; // A remplacer par la logique de transition d'état appropriée
-            if (newState == 1) {
+            CellState newState = ConwayRules().nextState(matrix[i][j]->getState(), nb);
+            if (newState != DeadState::instance()) {
                 buffer[i][j]->setState(AliveState::instance());
             } else {
                 buffer[i][j]->setState(DeadState::instance());

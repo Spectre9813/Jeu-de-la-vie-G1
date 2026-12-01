@@ -17,7 +17,7 @@ void Grid::copyToBuffer(){
     }
 }
 
-void Grid::nextGeneration(/*Mettre les règles ici*/){
+void Grid::nextGeneration(IRules& rules) {
     copyToBuffer();
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < column; j++) {
@@ -32,7 +32,7 @@ void Grid::nextGeneration(/*Mettre les règles ici*/){
                     if (matrix[r][c]->isAlive()) nb++;
                 }
             // Appliquer les règles du jeu de la vie
-            CellState newState = ConwayRules().nextState(matrix[i][j]->getState(), nb);
+            CellState newState = rules.nextState(matrix[i][j]->getState(), nb);
             if (newState != DeadState::instance()) {
                 buffer[i][j]->setState(AliveState::instance());
             } else {

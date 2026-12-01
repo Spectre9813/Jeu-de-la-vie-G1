@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Cell.h"
+#include "IRules.h"
 #include <vector>
 #include <memory>
 #include <string>
@@ -21,7 +22,7 @@ public:
     [[nodiscard]] int getRow()    const { return row; }
     [[nodiscard]] int getColumn() const { return column; }
 
-    void nextGeneration(/*Mettre les règles ici*/);
+    void nextGeneration(IRules& rules);
 
     [[nodiscard]] bool isStable() const;
 };

@@ -12,17 +12,23 @@ class Grid {
 private:
     int row, column;
     void copyToBuffer();
+    vector<vector<Cell>> matrix;
+    vector<vector<Cell>> buffer;
 
 public:
-    vector<vector<unique_ptr<Cell>>> matrix;
-    vector<vector<unique_ptr<Cell>>> buffer;
+    Grid(int row_, int column_);
 
-    explicit Grid();  //Remplir le constructeur de la grille
+    int getRow()    const { return row; }
+    int getColumn() const { return column; }
 
-    [[nodiscard]] int getRow()    const { return row; }
-    [[nodiscard]] int getColumn() const { return column; }
+    bool getCellState(int i, int j) const { return matrix[i][j].isAlive(); }
 
-    void nextGeneration(IRules& rules);
+    const Cell& setCellState(int i, int j, const CellState& state) { matrix[i][j].setState(state); }
 
-    [[nodiscard]] bool isStable() const;
+    const vector<vector<Cell>>& getMatrix() const { return matrix; }
+    const vector<vector<Cell>>& getBuffer() const { return buffer; }
+
+    void nextGeneration(const IRules& rules);
+
+    bool isStable() const;
 };

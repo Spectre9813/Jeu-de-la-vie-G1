@@ -1,23 +1,32 @@
 #include "Grid.h"
 #include "Cell.h"
+#include "IRules.h"
 #include "AliveState.h"
 #include "DeadState.h"
-#include "LockedState.h"
-#include "ConwayRules.h"
 
-Grid::Grid(){}
+
+Grid::Grid(int row_, int column_) : row(row_), column(column_) {
+    matrix.resize(row);
+    for (int i = 0; i < row; i++) {
+        matrix[i].resize(column);
+    }
+    buffer.resize(row);
+    for (int i = 0; i < row; i++) {
+        buffer[i].resize(column);
+    }
+}
 
 void Grid::copyToBuffer(){
     buffer.resize(row);
     for (int i = 0; i < row; i++) {
         buffer[i].resize(column);
         for (int j = 0; j < column; j++) {
-            buffer[i][j].setState(matrix[i][j]->getState());
+            buffer[i][j]->setState(matrix[i][j]->getState());
         }
     }
 }
 
-void Grid::nextGeneration(IRules& rules) {
+void Grid::nextGeneration(const IRules& rules) {
     copyToBuffer();
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < column; j++) {
@@ -32,12 +41,8 @@ void Grid::nextGeneration(IRules& rules) {
                     if (matrix[r][c]->isAlive()) nb++;
                 }
             // Appliquer les règles du jeu de la vie
-            CellState newState = rules.nextState(matrix[i][j]->getState(), nb);
-            if (newState != DeadState::instance()) {
-                buffer[i][j]->setState(AliveState::instance());
-            } else {
-                buffer[i][j]->setState(DeadState::instance());
-            }
+            const CellState& newState = rules.nextState(matrix[i][j]->getState(), nb);
+            buffer[i][j]->setState(newState);
         }
     }
     matrix.swap(buffer);

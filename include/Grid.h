@@ -21,12 +21,9 @@ public:
     int getRow()    const { return row; }
     int getColumn() const { return column; }
 
-    bool getCellState(int i, int j) const { return matrix[i][j].isAlive(); }
+    bool isAlive(int i, int j) const { return matrix[i][j].isAlive(); }
 
     const Cell& setCellState(int i, int j, const CellState& state) { matrix[i][j].setState(state); }
-
-    const vector<vector<Cell>>& getMatrix() const { return matrix; }
-    const vector<vector<Cell>>& getBuffer() const { return buffer; }
 
     void nextGeneration(const IRules& rules);
 

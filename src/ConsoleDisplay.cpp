@@ -1,20 +1,20 @@
-#include "Console.h"
+#include "ConsoleDisplay.h"
 #include "Config.h"
 #include <iostream>
 using namespace std;
 
-void Console::drawConsole(const Grid& grid) {
+void ConsoleDisplay::drawConsole(const Grid& grid) {
     cout << "Generation : " << cptIterations << "\n";
     for (int i = 0; i < grid.getRow(); i++) {
         for (int j = 0; j < grid.getColumn(); j++) {
-            cout << (grid.getCellValue(i, j) == 1 ? '#' : '.');
+            cout << (grid.isAlive(i, j) ? '#' : '.');
         }
         cout << '\n';
     }
     cout << '\n';
 }
 
-void Console::clearConsole() {
+void ConsoleDisplay::clearConsole() {
 #ifdef _WIN32
     system("cls");
 #else

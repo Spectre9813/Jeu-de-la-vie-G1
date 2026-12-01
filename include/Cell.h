@@ -5,6 +5,7 @@ class Cell {
 private:
     const CellState* state;
 public:
+    
     explicit Cell(const CellState* state) : state(state) {};
 
     const CellState& getState() const { return *state; }

@@ -17,11 +17,9 @@ Grid::Grid(int row_, int column_) : row(row_), column(column_) {
 }
 
 void Grid::copyToBuffer(){
-    buffer.resize(row);
     for (int i = 0; i < row; i++) {
-        buffer[i].resize(column);
         for (int j = 0; j < column; j++) {
-            buffer[i][j]->setState(matrix[i][j]->getState());
+            buffer[i][j].setState(matrix[i][j].getState());
         }
     }
 }
@@ -30,7 +28,7 @@ void Grid::nextGeneration(const IRules& rules) {
     copyToBuffer();
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < column; j++) {
-            if (matrix[i][j]->isLocked()) continue;
+            if (matrix[i][j].isLocked()) continue;
 
             int nb = 0;
             for (int k = -1; k <= 1; k++)
@@ -38,11 +36,11 @@ void Grid::nextGeneration(const IRules& rules) {
                     if (k == 0 && m == 0) continue;
                     int r = (i + k + row)    % row;
                     int c = (j + m + column) % column;
-                    if (matrix[r][c]->isAlive()) nb++;
+                    if (matrix[r][c].isAlive()) nb++;
                 }
             // Appliquer les règles du jeu de la vie
-            const CellState& newState = rules.nextState(matrix[i][j]->getState(), nb);
-            buffer[i][j]->setState(newState);
+            const CellState& newState = rules.nextState(matrix[i][j].getState(), nb);
+            buffer[i][j].setState(newState);
         }
     }
     matrix.swap(buffer);

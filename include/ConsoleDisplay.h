@@ -2,10 +2,10 @@
 
 #include "Grid.h"
 
-class Console {
+class ConsoleDisplay {
 public:
-    Console()  = default;
-    ~Console() = default;
+    ConsoleDisplay()  = default;
+    ~ConsoleDisplay() = default;
 
     void drawConsole(const Grid& grid);
     void clearConsole();

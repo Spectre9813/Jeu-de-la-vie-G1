@@ -49,3 +49,6 @@ void Grid::nextGeneration(const IRules& rules) {
 int Grid::getRow() const { return row; }
 int Grid::getColumn() const { return column; }
 
+void Grid::setCellState(int i, int j, const CellState& state) {
+    matrix[i][j].setState(state);
+}

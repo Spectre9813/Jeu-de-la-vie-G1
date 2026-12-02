@@ -39,9 +39,11 @@
 *.app
 
 # Build directories
+build/
 [Bb]uild/
 [Bb]uild-*/
 cmake-build-*/
+exemples/*_out/
 
 # VS Code directories
 .vscode/*

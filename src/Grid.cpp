@@ -52,3 +52,14 @@ int Grid::getColumn() const { return column; }
 void Grid::setCellState(int i, int j, const CellState& state) {
     matrix[i][j].setState(state);
 }
+
+bool Grid::isStable() const {
+    for (int i = 0; i < row; i++) {
+        for (int j = 0; j < column; j++) {
+            if (matrix[i][j].isAlive() != buffer[i][j].isAlive()) {
+                return false;
+            }
+        }
+    }
+    return true;
+}

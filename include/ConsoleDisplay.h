@@ -13,6 +13,4 @@ public:
 
     void render(const Grid& grid, int iteration) override;
     bool isOpen() const override;
-    void clearConsole();
-    void exportGrid(const Grid& grid, int iteration);
 };

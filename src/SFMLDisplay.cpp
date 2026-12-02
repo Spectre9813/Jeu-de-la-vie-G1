@@ -1,14 +1,13 @@
 #include "SFMLDisplay.h"
 
-SFMLDisplay::SFMLDisplay(int width, int height, int cellSize_){
-    if (!window.isOpen()) throw std::runtime_error("Failed to create SFML window");
-
-    window(sf::VideoMode({
-                static_cast<unsigned int>(width  * cellSize_),
-                static_cast<unsigned int>(height * cellSize_)
-              }), "Jeu de la Vie"),
-    cellSize(cellSize_),
-    cellShape(sf::Vector2f(cellSize_ - 1.0f, cellSize_ - 1.0f))
+SFMLDisplay::SFMLDisplay(int width, int height, int cellSize_)
+    : window(sf::VideoMode({ 
+        static_cast<unsigned int>(width  * cellSize_),
+        static_cast<unsigned int>(height * cellSize_) }), "Jeu de la Vie"),
+      cellSize(cellSize_),
+      cellShape(sf::Vector2f(cellSize_ - 1.0f, cellSize_ - 1.0f))
+{
+    if (!window.isOpen()) throw std::runtime_error("Impossible de creer la fenetre SFML");
     window.setFramerateLimit(60);
 }
 
@@ -20,7 +19,7 @@ void SFMLDisplay::render(const Grid& grid, int iteration) {
     handleEvents();
     if (!window.isOpen()) return;
     window.clear(sf::Color::Black);
-    window.setTitle("Jeu de la vie - generation " + std::to_string(iteration));
+    window.setTitle("Jeu de la vie G1 - generation " + std::to_string(iteration));
 
     for (int i = 0; i < grid.getRow(); i++) {
         for (int j = 0; j < grid.getColumn(); j++) {

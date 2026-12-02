@@ -16,7 +16,6 @@ private:
     void clearPreviousExports() const;
 
 public:
-    GridExporter();
     explicit GridExporter(const std::string& inputPath);
 
     void exportIteration(const Grid& grid, int iteration) const;

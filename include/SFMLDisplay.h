@@ -17,4 +17,5 @@ public:
     bool isOpen() const override;
     void clear();
     void display();
+    void handleEvents();
 };

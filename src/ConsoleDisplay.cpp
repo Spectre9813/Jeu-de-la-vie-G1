@@ -1,9 +1,19 @@
 #include "ConsoleDisplay.h"
+#include "GridExporter.h"
 #include <iostream>
 using namespace std;
 
+ConsoleDisplay::ConsoleDisplay(const std::string& inputPath) {
+    exporter = GridExporter(inputPath);
+}
+
 void ConsoleDisplay::render(const Grid& grid, int iteration){
-    clearConsole();
+    cout << "\033[2J\033[H";
+
+    if (iteration % NB_IT_SAVE == 0) {
+        exporter.exportIteration(grid, iteration);
+    }
+    
     cout << "Generation : " << iteration << "\n";
     for (int i = 0; i < grid.getRow(); i++) {
         for (int j = 0; j < grid.getColumn(); j++) {
@@ -16,12 +26,4 @@ void ConsoleDisplay::render(const Grid& grid, int iteration){
 
 bool ConsoleDisplay::isOpen() const {
     return true;
-}
-
-void ConsoleDisplay::clearConsole() {
-#ifdef _WIN32
-    system("cls");
-#else
-    system("clear");
-#endif
 }

@@ -2,13 +2,15 @@
 
 #include "Grid.h"
 #include "IDisplay.h"
+#include "GridExporter.h"
 
 class ConsoleDisplay : public IDisplay {
 public:
-    ConsoleDisplay()  = default;
+    explicit ConsoleDisplay(const std::string& inputPath);
     ~ConsoleDisplay() = default;
 
     void render(const Grid& grid, int iteration) override;
     bool isOpen() const override;
     void clearConsole();
+    void exportGrid(const Grid& grid, int iteration);
 };

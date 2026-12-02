@@ -22,6 +22,7 @@ public:
     int getColumn() const;
 
     bool isAlive(int i, int j) const { return matrix[i][j].isAlive(); }
+    bool isLocked(int i, int j) const { return matrix[i][j].isLocked(); }
 
     void setCellState(int i, int j, const CellState& state);
 

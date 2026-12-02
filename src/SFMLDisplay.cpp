@@ -16,18 +16,16 @@ SFMLDisplay::~SFMLDisplay() {
 }
 
 void SFMLDisplay::render(const Grid& grid, int iteration) {
+    handleEvents();
     window.clear(sf::Color::Black);
-
+    window.setTitle("Jeu de la vie - generation " + std::to_string(iteration));
+    
     for (int i = 0; i < grid.getRow(); i++) {
         for (int j = 0; j < grid.getColumn(); j++) {
-            const auto& cell = grid.getCell(i, j);
-            int  state  = cell->getState();
-            bool locked = cell->getLockState();
+            if (!grid.isAlive(i, j) && !grid.isLocked(i, j)) continue;
 
-            if (state == 0 && !locked) continue;
-
-            if (locked)
-                cellShape.setFillColor(state == 1 ? sf::Color::Green : sf::Color::Blue);
+            if (grid.isLocked(i, j))
+                cellShape.setFillColor(grid.isAlive(i, j) ? sf::Color::Green : sf::Color::Blue);
             else
                 cellShape.setFillColor(sf::Color::White);
 

@@ -1,0 +1,10 @@
+{
+  // VS Code propose d'installer ces extensions a l'ouverture du dossier.
+  "recommendations": [
+    "ms-vscode.cpptools"
+  ],
+  // C/C++ Runner reecrit launch.json avec des chemins absolus : a ne pas utiliser ici.
+  "unwantedRecommendations": [
+    "franneck94.c-cpp-runner"
+  ]
+}

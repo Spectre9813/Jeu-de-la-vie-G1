@@ -6,14 +6,12 @@
 #include <memory>
 #include <string>
 
-using namespace std;
-
 class Grid {
 private:
     int row, column;
     void copyToBuffer();
-    vector<vector<Cell>> matrix;
-    vector<vector<Cell>> buffer;
+    std::vector<std::vector<Cell>> matrix;
+    std::vector<std::vector<Cell>> buffer;
 
 public:
     Grid(int row_, int column_);

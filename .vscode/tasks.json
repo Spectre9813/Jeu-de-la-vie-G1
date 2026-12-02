@@ -1,0 +1,71 @@
+{
+  // Taches de compilation : elles appellent le Makefile, comme dans le terminal.
+  // Ctrl+Shift+B lance la tache "build" (compilation debug).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "detail": "make MODE=debug (debogage + sanitizers)",
+      "type": "shell",
+      "command": "make",
+      "args": ["MODE=debug"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "build release",
+      "detail": "make (version optimisee)",
+      "type": "shell",
+      "command": "make",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "build tests",
+      "detail": "compile les tests unitaires en mode debug",
+      "type": "shell",
+      "command": "make",
+      "args": ["MODE=debug", "build/debug/tests_unitaires"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "test",
+      "detail": "make test (compile et lance les tests unitaires)",
+      "type": "shell",
+      "command": "make",
+      "args": ["test"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "run console (glider)",
+      "type": "shell",
+      "command": "make",
+      "args": ["run", "ARGS=exemples/glider.txt --iterations 10"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "run graphique (gosper_gun)",
+      "type": "shell",
+      "command": "make",
+      "args": ["run", "ARGS=exemples/gosper_gun.txt --gui --iterations 500 --delay 50"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "clean",
+      "detail": "make clean (supprime build/)",
+      "type": "shell",
+      "command": "make",
+      "args": ["clean"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

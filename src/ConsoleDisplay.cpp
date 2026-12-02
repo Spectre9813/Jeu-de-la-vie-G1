@@ -3,6 +3,7 @@
 using namespace std;
 
 void ConsoleDisplay::render(const Grid& grid, int iteration){
+    clearConsole();
     cout << "Generation : " << iteration << "\n";
     for (int i = 0; i < grid.getRow(); i++) {
         for (int j = 0; j < grid.getColumn(); j++) {

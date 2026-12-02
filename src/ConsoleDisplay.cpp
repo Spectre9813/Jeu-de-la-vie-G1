@@ -1,16 +1,15 @@
 #include "ConsoleDisplay.h"
 #include "GridExporter.h"
+#include "Config.h"
 #include <iostream>
 using namespace std;
 
-ConsoleDisplay::ConsoleDisplay(const std::string& inputPath) {
-    exporter = GridExporter(inputPath);
-}
+ConsoleDisplay::ConsoleDisplay(const std::string& inputPath) : exporter(inputPath) {}
 
 void ConsoleDisplay::render(const Grid& grid, int iteration){
     cout << "\033[2J\033[H";
 
-    if (iteration % NB_IT_SAVE == 0) {
+    if (iteration < Config::NB_IT_SAVE) {
         exporter.exportIteration(grid, iteration);
     }
     

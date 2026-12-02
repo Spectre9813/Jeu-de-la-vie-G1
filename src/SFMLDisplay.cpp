@@ -1,13 +1,14 @@
 #include "SFMLDisplay.h"
 
-SFMLDisplay::SFMLDisplay(int width, int height, int cellSize_)
-    : window(sf::VideoMode({
+SFMLDisplay::SFMLDisplay(int width, int height, int cellSize_){
+    if (!window.isOpen()) throw std::runtime_error("Failed to create SFML window");
+
+    window(sf::VideoMode({
                 static_cast<unsigned int>(width  * cellSize_),
                 static_cast<unsigned int>(height * cellSize_)
               }), "Jeu de la Vie"),
-      cellSize(cellSize_),
-      cellShape(sf::Vector2f(cellSize_ - 1.0f, cellSize_ - 1.0f))
-{
+    cellSize(cellSize_),
+    cellShape(sf::Vector2f(cellSize_ - 1.0f, cellSize_ - 1.0f))
     window.setFramerateLimit(60);
 }
 
@@ -17,9 +18,10 @@ SFMLDisplay::~SFMLDisplay() {
 
 void SFMLDisplay::render(const Grid& grid, int iteration) {
     handleEvents();
+    if (!window.isOpen()) return;
     window.clear(sf::Color::Black);
     window.setTitle("Jeu de la vie - generation " + std::to_string(iteration));
-    
+
     for (int i = 0; i < grid.getRow(); i++) {
         for (int j = 0; j < grid.getColumn(); j++) {
             if (!grid.isAlive(i, j) && !grid.isLocked(i, j)) continue;
@@ -52,6 +54,4 @@ void SFMLDisplay::handleEvents() {
     }
 }
 
-bool SFMLDisplay::isOpen()  { return window.isOpen(); }
-void SFMLDisplay::clear()   { window.clear(sf::Color::Black); }
-void SFMLDisplay::display() { window.display(); }
+bool SFMLDisplay::isOpen() const { return window.isOpen(); }

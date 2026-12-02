@@ -15,8 +15,6 @@
 #   make CXX=clang++            changer de compilateur
 #   make SFML_DIR=/chemin       SFML installé ailleurs que dans le système
 #
-# SFML : si /opt/sfml2 existe (paquet AUR sfml2 sous Arch / CachyOS), il est
-# utilisé automatiquement. Sinon on prend la SFML du système (/usr, Ubuntu).
 
 CXX      := g++
 CXXFLAGS := -std=c++20 -Wall -Wextra -Wpedantic -Iinclude -MMD -MP

@@ -13,4 +13,6 @@ public:
 
     void render(const Grid& grid, int iteration) override;
     bool isOpen() const override;
+
+    const std::filesystem::path& getOutputDir() const { return exporter.getOutputDir(); }
 };

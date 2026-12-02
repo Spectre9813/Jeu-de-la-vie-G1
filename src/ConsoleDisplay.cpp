@@ -9,9 +9,7 @@ ConsoleDisplay::ConsoleDisplay(const std::string& inputPath) : exporter(inputPat
 void ConsoleDisplay::render(const Grid& grid, int iteration){
     cout << "\033[2J\033[H";
 
-    if (iteration < Config::NB_IT_SAVE) {
-        exporter.exportIteration(grid, iteration);
-    }
+    exporter.exportIteration(grid, iteration);
     
     cout << "Generation : " << iteration << "\n";
     for (int i = 0; i < grid.getRow(); i++) {

@@ -15,7 +15,7 @@ SFMLDisplay::~SFMLDisplay() {
     if (window.isOpen()) window.close();
 }
 
-void SFMLDisplay::drawSFMLDisplay(const Grid& grid) {
+void SFMLDisplay::render(const Grid& grid, int iteration) {
     window.clear(sf::Color::Black);
 
     for (int i = 0; i < grid.getRow(); i++) {

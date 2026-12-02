@@ -23,9 +23,10 @@ CXXFLAGS := -std=c++20 -Wall -Wextra -Wpedantic -Iinclude -MMD -MP
 LDFLAGS  :=
 LDLIBS   := -lsfml-graphics -lsfml-window -lsfml-system
 
-# ----- Emplacement de SFML 2 -----
-SFML_DIR ?= $(if $(wildcard /opt/sfml2/include/SFML),/opt/sfml2,)
-ifneq ($(SFML_DIR),)
+# ----- Emplacement de SFML 3 -----
+# /usr par défaut : paquet sfml (CachyOS) ou libsfml-dev (Ubuntu)
+SFML_DIR ?= /usr
+ifneq ($(SFML_DIR),/usr)
   CXXFLAGS += -isystem $(SFML_DIR)/include
   LDFLAGS  += -L$(SFML_DIR)/lib -Wl,-rpath,$(SFML_DIR)/lib
 endif

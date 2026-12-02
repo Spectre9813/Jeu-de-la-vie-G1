@@ -1,8 +1,9 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include "Grid.h"
+#include "IDisplay.h"
 
-class SFMLDisplay {
+class SFMLDisplay : public IDisplay {
 private:
     sf::RenderWindow   window;
     int                cellSize;
@@ -12,9 +13,8 @@ public:
     SFMLDisplay(int width, int height, int cellSize_);
     ~SFMLDisplay();
 
-    void drawSFMLDisplay(const Grid& grid);
-    void handleEvents();
-    bool isOpen();
+    void render(const Grid& grid, int iteration) override;
+    bool isOpen() const override;
     void clear();
     void display();
 };

@@ -1,10 +1,9 @@
 #include "ConsoleDisplay.h"
-#include "Config.h"
 #include <iostream>
 using namespace std;
 
-void ConsoleDisplay::drawConsole(const Grid& grid) {
-    cout << "Generation : " << cptIterations << "\n";
+void ConsoleDisplay::render(const Grid& grid, int iteration){
+    cout << "Generation : " << iteration << "\n";
     for (int i = 0; i < grid.getRow(); i++) {
         for (int j = 0; j < grid.getColumn(); j++) {
             cout << (grid.isAlive(i, j) ? '#' : '.');
@@ -12,6 +11,10 @@ void ConsoleDisplay::drawConsole(const Grid& grid) {
         cout << '\n';
     }
     cout << '\n';
+}
+
+bool ConsoleDisplay::isOpen() const {
+    return true;
 }
 
 void ConsoleDisplay::clearConsole() {

@@ -9,6 +9,7 @@ struct Config {
 
     bool graphical = false;          // false : mode console (export), true : fenetre SFML
     int nbIterations = 50;           // nombre maximal d'iterations
-    int updateIntervalMs = 100;      // delai entre deux iterations (mode graphique)
+    int updateIntervalMs = 100;      // delai entre deux iterations (les deux modes)
     int cellSize = 10;               // taille d'une cellule en pixels (mode graphique)
+    bool torus = false;              // bonus : grille torique (les bords se rejoignent)
 };

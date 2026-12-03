@@ -8,35 +8,35 @@
 
 class ConwayRules : public IRules {
 private:
-    int SURVIVAL_LOW = 2;
-    int SURVIVAL_HIGH = 3;
-    int BORN_LOW = 3;
-    int BORN_HIGH = 3;
+    int survivalLow = 2;
+    int survivalHigh = 3;
+    int bornLow = 3;
+    int bornHigh = 3;
 public:
     ConwayRules() = default;
 
     void setSurvivalRange(int low, int high) {
-        SURVIVAL_LOW = low;
-        SURVIVAL_HIGH = high;
+        survivalLow = low;
+        survivalHigh = high;
     }
     void setBornRange(int low, int high) {
-        BORN_LOW = low;
-        BORN_HIGH = high;
+        bornLow = low;
+        bornHigh = high;
     }
 
     const CellState& nextState(const CellState& currentState, int aliveNeighbors) const override{
         if (currentState.isAlive()){
-            if (aliveNeighbors >= SURVIVAL_LOW && aliveNeighbors <= SURVIVAL_HIGH){
+            if (aliveNeighbors >= survivalLow && aliveNeighbors <= survivalHigh){
                 return AliveState::instance();
             } else {
                 return DeadState::instance();
             }
         } else {
-            if (aliveNeighbors >= BORN_LOW && aliveNeighbors <= BORN_HIGH) {
+            if (aliveNeighbors >= bornLow && aliveNeighbors <= bornHigh) {
                 return AliveState::instance();
             } else {
                 return DeadState::instance();
             }
         }
-    };
+    }
 };

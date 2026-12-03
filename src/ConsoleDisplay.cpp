@@ -1,24 +1,33 @@
 #include "ConsoleDisplay.h"
-#include "GridExporter.h"
-#include "Config.h"
+
+#include <chrono>
 #include <iostream>
-using namespace std;
+#include <thread>
 
-ConsoleDisplay::ConsoleDisplay(const std::string& inputPath) : exporter(inputPath) {}
+ConsoleDisplay::ConsoleDisplay(const std::string& inputPath, int delayMs_)
+    : exporter(inputPath), delayMs(delayMs_ > 0 ? delayMs_ : 0) {}
 
-void ConsoleDisplay::render(const Grid& grid, int iteration){
-    cout << "\033[2J\033[H";
-
+void ConsoleDisplay::render(const Grid& grid, int iteration) {
     exporter.exportIteration(grid, iteration);
-    
-    cout << "Generation : " << iteration << "\n";
+
+    std::cout << "\033[2J\033[H";  // efface le terminal (sequence ANSI)
+    std::cout << "Generation : " << iteration << "\n";
     for (int i = 0; i < grid.getRow(); i++) {
         for (int j = 0; j < grid.getColumn(); j++) {
-            cout << (grid.isAlive(i, j) ? '#' : '.');
+            const bool alive = grid.isAlive(i, j);
+            if (grid.isLocked(i, j)) {
+                std::cout << (alive ? '@' : '+');  // obstacles vivant / mort
+            } else {
+                std::cout << (alive ? '#' : '.');
+            }
         }
-        cout << '\n';
+        std::cout << '\n';
     }
-    cout << '\n';
+    std::cout << '\n' << std::flush;  // tout afficher avant la pause
+
+    if (delayMs > 0) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
+    }
 }
 
 bool ConsoleDisplay::isOpen() const {

@@ -49,6 +49,7 @@ void GridExporter::write(const Grid& grid, std::ostream& out) {
     out << rows << ' ' << cols << '\n';
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
+            // Format du sujet (0/1) : un obstacle est ecrit selon son etat, vivant ou mort
             out << (grid.isAlive(r, c) ? '1' : '0');
             if (c + 1 < cols) out << ' ';
         }

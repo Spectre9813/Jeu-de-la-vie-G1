@@ -1,5 +1,6 @@
 #include "GridLoader.h"
 #include "AliveState.h"
+#include "LockedState.h"
 
 #include <fstream>
 #include <stdexcept>
@@ -26,7 +27,7 @@ Grid GridLoader::load(const std::string& path) {
 
     Grid grid(rows, cols);  // toutes les cellules sont mortes par defaut
 
-    // 2) Matrice de 0 / 1. On lit des mots plutot que des entiers :
+    // 2) Matrice de valeurs. On lit des mots plutot que des entiers :
     //    "1.5" ou "0100" sont refuses a la bonne position.
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
@@ -37,14 +38,17 @@ Grid GridLoader::load(const std::string& path) {
             if (!(file >> token)) {
                 throw std::runtime_error("Donnees manquantes" + where);
             }
+            // 0 = morte, 1 = vivante ; bonus : 2 = obstacle mort, 3 = obstacle vivant
             if (token == "1") {
                 grid.setCellState(r, c, AliveState::instance());
+            } else if (token == "2") {
+                grid.setCellState(r, c, LockedState::dead());
+            } else if (token == "3") {
+                grid.setCellState(r, c, LockedState::alive());
             } else if (token != "0") {
                 throw std::runtime_error("Valeur '" + token + "' interdite" + where +
-                                         " : seuls 0 et 1 sont acceptes");
+                                         " : seuls 0, 1, 2 et 3 sont acceptes");
             }
-            // TODO (bonus obstacles) : accepter ici d'autres valeurs pour les cellules
-            // figees, si vous choisissez de les decrire dans le fichier.
         }
     }
 

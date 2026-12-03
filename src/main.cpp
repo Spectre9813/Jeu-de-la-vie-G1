@@ -19,6 +19,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <utility>
 
 namespace {
 
@@ -32,10 +33,14 @@ void printUsage(const char* program) {
               << "Options :\n"
               << "  --gui              mode graphique (SFML) ; par defaut : mode console\n"
               << "  --iterations N     nombre maximal d'iterations (defaut 50)\n"
-              << "  --delay MS         delai entre deux iterations en ms (defaut 100)\n"
+              << "  --delay MS         delai entre deux iterations en ms, dans les deux modes\n"
+              << "                     (defaut 100 ; 0 = le plus vite possible)\n"
               << "  --cell-size PX     taille d'une cellule en pixels (defaut 10)\n"
+              << "  --torus            grille torique : les bords se rejoignent\n"
               << "  -h, --help         affiche cette aide\n"
               << "\n"
+              << "Fichier d'entree : '<lignes> <colonnes>' puis la matrice ; 0 = morte,\n"
+              << "1 = vivante, 2 = obstacle mort, 3 = obstacle vivant (etat fige).\n"
               << "Mode console : chaque iteration est ecrite dans <fichier>_out/.\n"
               << "Mode graphique : fleches haut/bas pour changer le delai, Echap pour quitter.\n";
 }
@@ -69,6 +74,8 @@ Config parseArguments(int argc, char* argv[]) {
 
         if (arg == "--gui") {
             config.graphical = true;
+        } else if (arg == "--torus") {
+            config.torus = true;
         } else if (arg == "--iterations") {
             config.nbIterations = parseInt(nextValue(), arg, 0);
         } else if (arg == "--delay") {
@@ -127,7 +134,9 @@ std::unique_ptr<SFMLDisplay> tryCreateGraphicalDisplay(const Grid& grid, const C
 }
 
 void runGame(const Config& config) {
-    Game game(GridLoader::load(config.inputPath), std::make_unique<ConwayRules>());
+    Grid grid = GridLoader::load(config.inputPath);
+    grid.setTorus(config.torus);
+    Game game(std::move(grid), std::make_unique<ConwayRules>());
 
     if (config.graphical) {
         if (auto window = tryCreateGraphicalDisplay(game.getGrid(), config)) {
@@ -138,7 +147,7 @@ void runGame(const Config& config) {
         // sinon : on continue en mode console (mode degrade)
     }
 
-    ConsoleDisplay console(config.inputPath);
+    ConsoleDisplay console(config.inputPath, config.updateIntervalMs);
     game.run(console, config.nbIterations);
     std::cout << "Fin apres " << game.getIteration() << " iteration(s). Resultats dans "
               << console.getOutputDir().string() << "/\n";
